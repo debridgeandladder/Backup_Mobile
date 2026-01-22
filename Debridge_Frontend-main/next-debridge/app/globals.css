@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #000000;
+  --primary: #3b82f6;
+  --secondary: #64748b;
+  --accent: #f1f5f9;
+}
+
+@theme {
+  /* Primary colors from vite-debridge */
+  --color-primary: #21A664;
+  --color-primary-dark: #176947;
+  --color-primary-light: #4DD18B;
+
+  /* Secondary colors */
+  --color-secondary: #2164A6;
+  --color-secondary-dark: #1a4f7a;
+  --color-secondary-light: #4a90c7;
+
+  /* Background colors */
+  --color-background-light: #F7FAF8;
+  --color-background-dark: #061A11;
+
+  /* Card colors */
+  --color-card-light: #222222cc;
+  --color-card-dark: #ffffff1a;
+
+  /* Text colors */
+  --color-text-heading-light: #176947;
+  --color-text-heading-dark: #E5F7EE;
+  --color-text-paragraph-light: #333333;
+  --color-text-paragraph-dark: #E0E0E0;
+  --color-text-sub-light: #666666;
+  --color-text-sub-dark: #B0B0B0;
+
+  /* Status colors */
+  --color-success: #21A664;
+  --color-error: #FF4B4B;
+  --color-muted: #6B7280;
+  --color-accent: #3B82F6;
+
+  /* Fonts */
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: "Poppins", system-ui, sans-serif;
+
+  /* Shadows */
+  --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+html {
+  scroll-behavior: smooth;
+}

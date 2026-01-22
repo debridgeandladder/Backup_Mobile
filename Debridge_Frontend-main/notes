@@ -1,0 +1,16 @@
+//SP page after change from SU shows green, 
+//Service Provider trying to message a SU when a lead is purchased, loads forever!!!
+Lead Cancellations are not working
+Account created, but account deactivated if temp token is lost
+Locked in resuming previous login flow
+Email tokens finished
+SU can Login as SP and buy their own lead
+//notifications
+Price quote changed to range
+Failed to award lead but it still works
+Progress tracking page invisible not working now.
+STS is not instantaneously updated for SP activev lead
+SP prompts not showing the right messages for SP, STS timestamp prompts and messages
+SU chat page shows Servicec providers name and message and SP page shows his own name and message
+SP to define when they've arrived at the site
+SU and SP to confirm job completion.

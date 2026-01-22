@@ -1,0 +1,1 @@
+export { initAxiosAuth } from './axios-auth';

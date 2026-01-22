@@ -1,0 +1,101 @@
+{
+  "expo": {
+    "name": "BridgeX",
+    "slug": "expo-debridge",
+    "version": "1.0.2",
+    "orientation": "portrait",
+    "icon": "./assets/images/bridgex-logo.png",
+    "scheme": "bridgex",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "androidNavigationBar": {
+      "backgroundColor": "#00000000",
+      "barStyle": "light-content"
+    },
+    "androidStatusBar": {
+      "translucent": true,
+      "barStyle": "light-content"
+    },
+      "ios": {
+        "supportsTablet": true,
+        "bundleIdentifier": "com.bridge",
+        "infoPlist": {
+          "ITSAppUsesNonExemptEncryption": false,
+          "UIBackgroundModes": [
+            "location",
+            "location"
+          ],
+          "NSLocationAlwaysAndWhenInUseUsageDescription": "We need your location to track your availability.",
+          "NSLocationWhenInUseUsageDescription": "Allow us to use your location.",
+          "NSPhotoLibraryUsageDescription": "Allow access to your photo library to select images.",
+          "NSCameraUsageDescription": "Allow access to your camera to take photos."
+        }
+      },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/bridgex-logo.png",
+        "backgroundColor": "#ffffff"
+      },
+      "edgeToEdgeEnabled": true,
+      "package": "com.bridge.mobile",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "FOREGROUND_SERVICE",
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/images/bridgex-logo.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/bridgex-logo.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#e5f9ee"
+        }
+      ],
+      "expo-font",
+      "expo-secure-store",
+      "expo-web-browser",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          },
+          "ios": {
+            "infoPlist": {
+              "NSAppTransportSecurity": {
+                "NSAllowsArbitraryLoads": true
+              }
+            }
+          }
+        }
+      ]
+      ],
+
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "4396d7a0-8398-4911-8505-a95eb7738711"
+      }
+    },
+    "runtimeVersion": "1.0.0",
+    "updates": {
+      "url": "https://u.expo.dev/4396d7a0-8398-4911-8505-a95eb7738711"
+    }
+  }
+}

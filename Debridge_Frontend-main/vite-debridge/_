@@ -1,0 +1,124 @@
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+
+import { useAuthStore } from './store/authStore';
+import { Layout } from './components/shared/Layout';
+import { DashboardPage } from './modules/dashboard/DashboardPage';
+import { UserManagementPage } from './modules/users/UserManagementPage';
+import { LeadManagementPage } from './modules/leads/LeadManagementPage';
+import { ServiceTagsPage } from './modules/tags/ServiceTagsPage';
+import { TransactionsPage } from './modules/transactions/TransactionsPage';
+import { ProfilePage } from './modules/profile/ProfilePage';
+import { LoginPage } from './modules/auth/LoginPage';
+import { ResetPasswordPage } from './modules/auth/ResetPasswordPage';
+import { ROUTES } from './constants';
+import { LoadingSpinner } from './components/ui/LoadingSpinner';
+import AuthLayout from './modules/auth/AuthLayout';
+
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 1000 * 60 * 5,
+      retry: 1,
+    },
+  },
+});
+
+const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+  
+  if (isAuthenticated === undefined) return <>
+    <AuthLayout>
+      <LoadingSpinner />
+    </AuthLayout>
+  </>
+  if (!isAuthenticated) {
+    return <Navigate to={ROUTES.LOGIN} replace />;
+  }
+  
+  return <>{children}</>;
+};
+
+const AuthRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+  
+  if (isAuthenticated) {
+    return <Navigate to={ROUTES.DASHBOARD} replace />;
+  }
+  
+  return <>{children}</>;
+};
+
+function App() {
+  const init = useAuthStore((s) => s.init);
+  React.useEffect(() => {
+    init();
+  }, [init]);
+
+  return (
+    <QueryClientProvider client={queryClient}>
+      <Router>
+        <div className="min-h-screen bg-background-light dark:bg-background-dark transition-colors">
+          <Routes>
+            {/* Public Routes */}
+            <Route
+              path={ROUTES.LOGIN}
+              element={
+                <AuthRoute>
+                  <LoginPage />
+                </AuthRoute>
+              }
+            />
+            <Route
+              path={ROUTES.RESET_PASSWORD}
+              element={
+                <AuthRoute>
+                  <ResetPasswordPage />
+                </AuthRoute>
+              }
+            />
+
+            {/* Protected Routes */}
+            <Route
+              path="/"
+              element={
+                <ProtectedRoute>
+                  <Layout />
+                </ProtectedRoute>
+              }
+            >
+              <Route index element={<Navigate to={ROUTES.DASHBOARD} replace />} />
+              <Route path={ROUTES.DASHBOARD} element={<DashboardPage />} />
+              <Route path={ROUTES.USERS} element={<UserManagementPage />} />
+              <Route path={ROUTES.LEADS} element={<LeadManagementPage />} />
+              <Route path={ROUTES.TAGS} element={<ServiceTagsPage />} />
+              <Route path={ROUTES.TRANSACTIONS} element={<TransactionsPage />} />
+              <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
+            </Route>
+
+            {/* Fallback */}
+            <Route path="*" element={<Navigate to={ROUTES.DASHBOARD} replace />} />
+          </Routes>
+
+          <ToastContainer
+            position="top-right"
+            autoClose={3000}
+            hideProgressBar={false}
+            newestOnTop={false}
+            closeOnClick
+            rtl={false}
+            pauseOnFocusLoss
+            draggable
+            pauseOnHover
+            theme="colored"
+          />
+        </div>
+      </Router>
+    </QueryClientProvider>
+  );
+}
+
+export default App;

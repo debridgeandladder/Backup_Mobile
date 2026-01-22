@@ -1,0 +1,32 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "paths": {
+	"*": ["./*"],
+      "@/*": ["./*"],
+      "@/components": ["./shared/components/index"],
+      "@/components/*": ["./shared/components/*"],
+      "@/consts": ["./shared/consts/index"],
+      "@/consts/*": ["./shared/consts/*"],
+      "@/hooks": ["./shared/hooks/index"],
+      "@/hooks/": ["./shared/hooks/index"],
+      "@/hooks/*": ["./shared/hooks/*"],
+      "@/libs": ["./shared/libs/index"],
+      "@/libs/*": ["./shared/libs/*"],
+      "@/shared/*": ["./shared/*"],
+      "@/store": ["./shared/store/index"],
+      "@/store/*": ["./shared/store/*"],
+      "@/types": ["./shared/types/index"],
+      "@/types/*": ["./shared/types/*"],
+      "@/utils": ["./shared/utils/index"],
+      "@/utils/*": ["./shared/utils/*"]
+    }
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    ".expo/types/**/*.ts",
+    "expo-env.d.ts"
+  ]
+}

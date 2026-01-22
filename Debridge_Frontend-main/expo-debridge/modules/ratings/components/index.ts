@@ -1,0 +1,1 @@
+export { default as RatingsCard } from './ratings-card';
